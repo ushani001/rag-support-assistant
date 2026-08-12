@@ -1,0 +1,13 @@
+services:
+  rag-support-assistant:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - CLAUDE_MODEL=${CLAUDE_MODEL:-claude-sonnet-5}
+    volumes:
+      - chroma_data:/srv/chroma_db
+
+volumes:
+  chroma_data:
