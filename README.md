@@ -123,6 +123,10 @@ stores — no API key or model download needed, so they run the same in CI as
 locally. A live end-to-end check (real API, real embeddings) is done
 manually via `scripts/build_index.py --ask "..."`.
 
+## New to Gen AI?
+
+[`docs/CONCEPTS.md`](docs/CONCEPTS.md) explains every concept and piece of theory this project touches — LLMs, RAG, embeddings, vector search, citations, and the surrounding engineering (FastAPI, Docker, testing) — in plain language, ordered for someone learning under time pressure.
+
 ## Design decisions
 
 - **Chunking is heading-aware, not fixed-window.** Markdown docs are split on `##` headings first, then long sections are recursively split with overlap. This keeps each chunk topically coherent — a policy fact rarely spans two headings — which matters more for retrieval quality than raw chunk-size tuning.
